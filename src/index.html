@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>intelli-test // terminal</title>
+<style>
+  :root {
+    --bg: #0a0014;
+    --grid: #1a0a2e;
+    --neon-pink: #ff2bd6;
+    --neon-cyan: #00fff9;
+    --neon-yellow: #f6ff00;
+    --text: #d9f9ff;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 40px 40px;
+    color: var(--text);
+    font-family: 'Courier New', monospace;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .panel {
+    width: 100%;
+    max-width: 640px;
+    background: rgba(10, 0, 20, 0.85);
+    border: 2px solid var(--neon-cyan);
+    border-radius: 6px;
+    padding: 32px;
+    box-shadow:
+      0 0 8px var(--neon-cyan),
+      0 0 24px rgba(0, 255, 249, 0.4),
+      inset 0 0 20px rgba(255, 43, 214, 0.15);
+  }
+
+  h1 {
+    margin: 0 0 8px;
+    font-size: 2rem;
+    letter-spacing: 2px;
+    color: var(--neon-pink);
+    text-shadow:
+      0 0 6px var(--neon-pink),
+      0 0 18px var(--neon-pink);
+  }
+
+  .subtitle {
+    margin: 0 0 24px;
+    color: var(--neon-cyan);
+    text-shadow: 0 0 6px var(--neon-cyan);
+    font-size: 0.9rem;
+  }
+
+  .status-line {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px dashed rgba(0, 255, 249, 0.3);
+    padding-top: 16px;
+    margin-top: 16px;
+    font-size: 0.85rem;
+  }
+
+  .status-line span.ok {
+    color: var(--neon-yellow);
+    text-shadow: 0 0 6px var(--neon-yellow);
+  }
+
+  button {
+    margin-top: 24px;
+    width: 100%;
+    padding: 14px;
+    background: transparent;
+    border: 2px solid var(--neon-pink);
+    color: var(--neon-pink);
+    font-family: inherit;
+    font-size: 1rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+  }
+
+  button:hover {
+    background: var(--neon-pink);
+    color: var(--bg);
+    box-shadow: 0 0 20px var(--neon-pink);
+  }
+
+  .blink {
+    animation: blink 1.2s steps(2, start) infinite;
+  }
+
+  @keyframes blink {
+    to { visibility: hidden; }
+  }
+</style>
+</head>
+<body>
+  <div class="panel">
+    <h1>INTELLI-TEST</h1>
+    <p class="subtitle">// runner status terminal <span class="blink">_</span></p>
+
+    <div class="status-line"><span>connection</span><span class="ok">ONLINE</span></div>
+    <div class="status-line"><span>suite</span><span class="ok">pnpm test</span></div>
+    <div class="status-line"><span>theme</span><span class="ok">CYBERPUNK</span></div>
+
+    <button type="button" onclick="this.textContent = 'ACCESS GRANTED'">Run Suite</button>
+  </div>
+</body>
+</html>
