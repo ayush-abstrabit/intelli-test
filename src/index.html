@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>intelli-test // terminal</title>
+<style>
+  :root {
+    --background: #020b06;
+    --surface: #06150c;
+    --green: #59ff91;
+    --green-muted: #1d9e51;
+    --green-dim: #0d4d2a;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at center, #0a2415 0, var(--background) 72%);
+    color: var(--green);
+    font-family: "Courier New", Courier, monospace;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      transparent 0,
+      transparent 3px,
+      rgba(0, 0, 0, 0.2) 4px
+    );
+  }
+
+  .terminal {
+    width: min(720px, 100%);
+    overflow: hidden;
+    border: 1px solid var(--green-muted);
+    border-radius: 8px;
+    background: rgba(3, 18, 10, 0.94);
+    box-shadow: 0 0 40px rgba(30, 255, 105, 0.14);
+  }
+
+  .title-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--green-dim);
+    background: var(--surface);
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border: 1px solid var(--green-muted);
+    border-radius: 50%;
+  }
+
+  .title {
+    margin-left: auto;
+    color: var(--green-muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+  }
+
+  .screen { padding: clamp(24px, 6vw, 48px); }
+
+  h1 {
+    margin: 0 0 8px;
+    font-size: clamp(1.6rem, 5vw, 2.75rem);
+    letter-spacing: 0.08em;
+    text-shadow: 0 0 12px rgba(89, 255, 145, 0.65);
+  }
+
+  .intro {
+    margin: 0 0 32px;
+    color: var(--green-muted);
+    line-height: 1.6;
+  }
+
+  .prompt { margin-right: 10px; }
+
+  .output {
+    min-height: 124px;
+    padding: 16px;
+    border-left: 2px solid var(--green-dim);
+    color: var(--green-muted);
+    line-height: 1.8;
+  }
+
+  .output strong {
+    color: var(--green);
+    font-weight: normal;
+  }
+
+  button {
+    margin-top: 28px;
+    padding: 12px 18px;
+    border: 1px solid var(--green-muted);
+    background: transparent;
+    color: var(--green);
+    font: inherit;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    cursor: pointer;
+  }
+
+  button:hover,
+  button:focus-visible {
+    outline: none;
+    background: var(--green);
+    color: var(--background);
+    box-shadow: 0 0 18px rgba(89, 255, 145, 0.45);
+  }
+
+  .cursor {
+    display: inline-block;
+    width: 0.6em;
+    height: 1em;
+    vertical-align: -0.15em;
+    background: var(--green);
+    animation: blink 1s steps(1) infinite;
+  }
+
+  @keyframes blink { 50% { opacity: 0; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cursor { animation: none; }
+  }
+</style>
+</head>
+<body>
+  <main class="terminal">
+    <header class="title-bar">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      <span class="title">INTELLI-TEST — BASH</span>
+    </header>
+    <section class="screen">
+      <h1>GREEN TERMINAL</h1>
+      <p class="intro"><span class="prompt">guest@intelli:~$</span>system status</p>
+      <div class="output" aria-live="polite">
+        <div>Environment ........ <strong>READY</strong></div>
+        <div>Connection ......... <strong>SECURE</strong></div>
+        <div>Theme .............. <strong>GREEN</strong></div>
+        <div id="status">Awaiting command <span class="cursor" aria-hidden="true"></span></div>
+      </div>
+      <button type="button" id="run">Run diagnostics</button>
+    </section>
+  </main>
+  <script>
+    const button = document.querySelector("#run");
+    const status = document.querySelector("#status");
+
+    button.addEventListener("click", () => {
+      status.innerHTML = "Diagnostics complete — <strong>ALL SYSTEMS OPERATIONAL</strong>";
+      button.textContent = "Complete";
+    });
+  </script>
+</body>
+</html>
